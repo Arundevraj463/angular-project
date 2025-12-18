@@ -1,0 +1,267 @@
+/* Employees Container */
+.employees-container {
+  min-height: 100vh;
+  background-color: #f0f7fd;
+}
+
+/* Content Area */
+.employees-content {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px);
+}
+
+@media (min-width: 768px) {
+  .employees-content {
+    padding: 32px 32px;
+  }
+}
+
+/* Header Section */
+.employees-header {
+  margin-bottom: 32px;
+}
+
+.employees-header-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .employees-header-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.employees-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111827;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .employees-title {
+    font-size: 30px;
+  }
+}
+
+.employees-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .employees-controls {
+    flex-direction: row;
+  }
+}
+
+/* Tabs Container */
+.tabs-container {
+  display: flex;
+  gap: 4px;
+  background-color: white;
+  border-radius: 12px;
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.tab-button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tab-button--active {
+  color: white;
+}
+
+/* Add Employee Button */
+.add-employee-btn {
+  padding: 8px 16px;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #3f8cff;
+  cursor: pointer;
+}
+
+.add-employee-btn:hover {
+  background-color: #2e68d9;
+}
+
+.add-btn-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.add-btn-text {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .add-btn-text {
+    display: inline;
+  }
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-button {
+  padding: 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  background-color: white;
+  border-color: #e5e7eb;
+}
+
+.filter-icon {
+  width: 20px;
+  height: 20px;
+  color: #4b5563;
+  stroke: currentColor;
+}
+
+.filter-text {
+  font-size: 14px;
+  color: #4b5563;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .filter-text {
+    display: inline;
+  }
+}
+
+/* Employee Grid */
+.employees-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .employees-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .employees-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .employees-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .employees-grid {
+    gap: 24px;
+  }
+}
+
+/* Activity Cards Grid */
+.activity-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .activity-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .activity-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 0;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-button {
+  padding: 8px;
+  background: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #4b5563;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-button:hover {
+  background-color: white;
+  color: #111827;
+}
+
+.pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}

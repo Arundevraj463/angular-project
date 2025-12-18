@@ -1,0 +1,74 @@
+/* Placeholder Container */
+.placeholder-container {
+  min-height: 100vh;
+  padding: 24px 16px;
+  background-color: #f0f7fd;
+}
+
+@media (min-width: 768px) {
+  .placeholder-container {
+    padding: 32px;
+  }
+}
+
+/* Placeholder Center */
+.placeholder-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+/* Placeholder Content */
+.placeholder-content {
+  text-align: center;
+  max-width: 448px;
+}
+
+/* Icon Wrapper */
+.placeholder-icon-wrapper {
+  margin-bottom: 24px;
+}
+
+.placeholder-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  display: block;
+  color: #d1d5db;
+  stroke: currentColor;
+}
+
+/* Title */
+.placeholder-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+/* Description */
+.placeholder-description {
+  color: #4b5563;
+  margin: 0 0 24px 0;
+}
+
+/* Button */
+.placeholder-button {
+  padding: 12px 24px;
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.placeholder-button:hover {
+  background-color: #2563eb;
+}
+
+.placeholder-button:active {
+  transform: scale(0.98);
+}

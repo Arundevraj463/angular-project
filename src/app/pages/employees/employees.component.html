@@ -1,0 +1,82 @@
+<div class="employees-container">
+  <!-- Content -->
+  <div class="employees-content">
+    <!-- Header Section -->
+    <div class="employees-header">
+      <div class="employees-header-top">
+        <div>
+          <h1 class="employees-title">Employees ({{ employees.length }})</h1>
+        </div>
+        <div class="employees-controls">
+          <!-- View Toggle Tabs -->
+          <div class="tabs-container">
+            <button
+              (click)="activeTab.set('list')"
+              [class]="'tab-button ' + (activeTab() === 'list' ? 'tab-button--active' : '')"
+              [style.backgroundColor]="activeTab() === 'list' ? '#3F8CFF' : 'transparent'"
+              [style.color]="activeTab() === 'list' ? 'white' : '#4b5563'"
+            >
+              List
+            </button>
+            <button
+              (click)="activeTab.set('activity')"
+              [class]="'tab-button ' + (activeTab() === 'activity' ? 'tab-button--active' : '')"
+              [style.backgroundColor]="activeTab() === 'activity' ? '#3F8CFF' : 'transparent'"
+              [style.color]="activeTab() === 'activity' ? 'white' : '#4b5563'"
+            >
+              Activity
+            </button>
+          </div>
+
+          <!-- Add Employee Button -->
+          <button class="add-employee-btn">
+            <svg class="add-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span class="add-btn-text">Add Employee</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-button">
+          <svg class="filter-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+          </svg>
+        </button>
+        <span class="filter-text">Sort by activity</span>
+      </div>
+    </div>
+
+    <!-- List View - Employee Grid -->
+    <div *ngIf="activeTab() === 'list'" class="employees-grid">
+      <app-employee-card
+        *ngFor="let employee of paginatedEmployees"
+        [employee]="employee"
+      ></app-employee-card>
+    </div>
+
+    <!-- Activity View - Activity Cards Grid -->
+    <div *ngIf="activeTab() === 'activity'" class="activity-cards-grid">
+      
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <p class="pagination-info">{{ paginationInfo }}</p>
+      <div class="pagination-controls">
+        <button class="pagination-button" (click)="previousPage()" [disabled]="currentPage() === 1">
+          <svg class="pagination-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <button class="pagination-button" (click)="nextPage()" [disabled]="currentPage() === totalPages">
+          <svg class="pagination-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div [class]="'employee-card ' + (employee.isHighlighted ? 'employee-card--highlighted' : 'employee-card--normal')">
+  <!-- Profile Section -->
+  <div class="card-profile">
+    <div class="profile-avatar-wrapper" [ngStyle]="getProgressBorderStyle()">
+    <img
+      [src]="employee.avatar || 'assets/avatars/default-avatar.png'"
+      [alt]="employee.name"
+      class="profile-avatar"
+    >
+    </div>
+    <h3 class="profile-name">{{ employee.name }}</h3>
+    <p class="profile-title">{{ employee.title }}</p>
+    <span
+      [class]="'profile-badge ' + 
+      (employee.status === 'middle' ? 'badge--middle' : 
+       employee.status === 'senior' ? 'badge--senior' :
+       'badge--junior')"
+    >
+      {{ capitalizeStatus(employee.status) }}
+    </span>
+  </div>
+
+  <!-- Statistics Section -->
+  <div class="card-stats">
+    <div class="stat-item">
+      <p class="stat-number">{{ employee.backlogTasks }}</p>
+      <p class="stat-label">Backlog<br>tasks</p>
+    </div>
+    <div class="stat-item">
+      <p class="stat-number">{{ employee.inProgressTasks }}</p>
+      <p class="stat-label">Tasks<br>in Progress</p>
+    </div>
+    <div class="stat-item">
+      <p class="stat-number">{{ employee.inReviewTasks }}</p>
+      <p class="stat-label">Tasks<br>in Review</p>
+    </div>
+  </div>
+</div>
