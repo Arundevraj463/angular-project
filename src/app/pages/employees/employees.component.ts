@@ -1,16 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 import { EmployeeCardComponent, Employee } from '../../components/employee-card/employee-card.component';
 
 @Component({
   selector: 'app-employees',
   standalone: true,
-  imports: [CommonModule, EmployeeCardComponent],
+  imports: [CommonModule, EmployeeCardComponent, MatIconModule],
   templateUrl: './employees.component.html',
   styleUrl: './employees.component.css'
 })
 export class EmployeesComponent {
-  activeTab = signal<'list' | 'activity'>('list');
+  activeTab = signal<'list' | 'activity'>('activity');
   currentPage = signal(1);
   itemsPerPage = 10;
 

@@ -1,20 +1,36 @@
-<aside class="sidebar">
-  <!-- Logo -->
+<div 
+  class="mobile-menu-overlay"
+  *ngIf="isMobileMenuOpen"
+  (click)="closeMobileMenu()"
+></div>
+
+<aside 
+  class="sidebar"
+  [class.sidebar-open]="isMobileMenuOpen"
+>
+  <button 
+    class="close-menu-btn"
+    (click)="closeMobileMenu()"
+    *ngIf="isMobileMenuOpen"
+  >
+    <mat-icon class="dropdown-icon">close</mat-icon>
+  </button>
+
   <div class="sidebar-logo">
     <div class="logo-container">
       <div class="logo-icon">
-      <img src="assets/images/company_logo.png" alt="Company Logo" class="logo-img">
+        <img src="assets/images/company_logo.png" alt="Company Logo" class="logo-img">
       </div>
     </div>
   </div>
 
-  <!-- Navigation -->
   <nav class="sidebar-nav">
     <a
       routerLink="/dashboard"
       routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
+      (click)="closeMobileMenu()"
     >
       <img src="./assets/images/dashboard.png" alt="Dashboard" class="nav-img">
       <span>Dashboard</span>
@@ -25,6 +41,7 @@
       routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
+      (click)="closeMobileMenu()"
     >
       <img src="assets/images/project.png" alt="Project" class="nav-img">
       <span>Projects</span>
@@ -35,6 +52,7 @@
       routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
+      (click)="closeMobileMenu()"
     >
       <img src="assets/images/calendar.png" alt="Calendar" class="nav-img">
       <span>Calendar</span>
@@ -45,6 +63,7 @@
       routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
+      (click)="closeMobileMenu()"
     >
       <img src="assets/images/vacation.png" alt="Vacation" class="nav-img">
       <span>Vacations</span>
@@ -52,11 +71,10 @@
 
     <a
       routerLink="/employees"
-      routerLinkActive="employees-active"
+      routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
-      [style.background-color]="isEmployeesActive() ? '#3F8CFF' : 'transparent'"
-      [style.color]="isEmployeesActive() ? 'white' : 'inherit'"
+      (click)="closeMobileMenu()"
     >
       <img src="assets/images/employees.png" alt="Employees" class="nav-img">
       <span>Employees</span>
@@ -67,6 +85,7 @@
       routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
+      (click)="closeMobileMenu()"
     >
       <img src="assets/images/messenger.png" alt="Messenger" class="nav-img">
       <span>Messenger</span>
@@ -77,39 +96,35 @@
       routerLinkActive="bg-blue-50"
       [routerLinkActiveOptions]="{exact: false}"
       class="nav-link"
+      (click)="closeMobileMenu()"
     >
       <img src="assets/images/infoportal.png" alt="Info Portal" class="nav-img">
       <span>Info Portal</span>
     </a>
-  </nav>
 
-  <!-- Support Section with Illustration -->
-  <div class="sidebar-support">
-    <button
-      (click)="openSupport()"
-      class="support-button"
-    >
-        <img src="assets/images/support.png" alt="Support">
-    </button>
-  </div>
-
-  <!-- Logout -->
-  <div class="sidebar-logout">
     <a
-      href="#logout"
-      class="logout-link"
+      routerLink="/support"
+      routerLinkActive="bg-blue-50"
+      [routerLinkActiveOptions]="{exact: false}"
+      class="nav-link"
+      (click)="closeMobileMenu()"
     >
-        <img src="assets/images/logout.png" alt="Logout" class="nav-img">
+      <img src="assets/images/support.png" alt="Support" class="nav-img support-image">
+      <span class="support-mobile">
+        <mat-icon class="support-icon">contact_support</mat-icon>
+        <span>Support</span>
+      </span>
+    </a>
+
+    <a
+      routerLink="/logout"
+      routerLinkActive="bg-blue-50"
+      [routerLinkActiveOptions]="{exact: false}"
+      class="nav-link"
+      (click)="closeMobileMenu()"
+    >
+      <img src="assets/images/logout.png" alt="Logout" class="nav-img">
       <span>Logout</span>
     </a>
-  </div>
+  </nav>
 </aside>
-
-<!-- Mobile Menu Button (visible only on mobile) -->
-<div class="mobile-menu-button">
-  <button class="mobile-menu-btn">
-    <svg class="mobile-menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-    </svg>
-  </button>
-</div>

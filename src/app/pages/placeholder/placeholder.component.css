@@ -1,4 +1,3 @@
-/* Placeholder Container */
 .placeholder-container {
   min-height: 100vh;
   padding: 24px 16px;
@@ -11,7 +10,6 @@
   }
 }
 
-/* Placeholder Center */
 .placeholder-center {
   display: flex;
   align-items: center;
@@ -19,13 +17,11 @@
   min-height: 60vh;
 }
 
-/* Placeholder Content */
 .placeholder-content {
   text-align: center;
   max-width: 448px;
 }
 
-/* Icon Wrapper */
 .placeholder-icon-wrapper {
   margin-bottom: 24px;
 }
@@ -39,7 +35,6 @@
   stroke: currentColor;
 }
 
-/* Title */
 .placeholder-title {
   font-size: 24px;
   font-weight: bold;
@@ -47,13 +42,11 @@
   margin: 0 0 8px 0;
 }
 
-/* Description */
 .placeholder-description {
   color: #4b5563;
   margin: 0 0 24px 0;
 }
 
-/* Button */
 .placeholder-button {
   padding: 12px 24px;
   background-color: #3b82f6;

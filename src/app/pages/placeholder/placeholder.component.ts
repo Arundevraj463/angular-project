@@ -9,5 +9,5 @@ import { CommonModule } from '@angular/common';
   styleUrl: './placeholder.component.css'
 })
 export class PlaceholderComponent {
-  @Input() pageTitle = 'Coming Soon';
+  @Input() pageTitle = '';
 }

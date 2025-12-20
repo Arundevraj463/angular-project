@@ -1,11 +1,53 @@
 <header class="header">
   <div class="header-content">
-    <!-- Search Bar -->
-    <div class="search-container">
+    <div class="mobile-header-left">
+      <button 
+        class="logo-button"
+        (click)="toggleMobileMenu()"
+        type="button"
+        aria-label="Toggle menu"
+      >
+        <div class="logo-icon">
+          <img src="assets/images/company_logo.png" alt="Company Logo" class="logo-img">
+        </div>
+      </button>
+
+      <button 
+        class="search-icon-button"
+        (click)="toggleSearchExpanded()"
+        type="button"
+        aria-label="Search"
+      >
+        <img src="assets/images/search.png" alt="Search" class="search-icon-img">
+      </button>
+    </div>
+
+    <div 
+      class="mobile-search-expanded"
+      *ngIf="isSearchExpanded()"
+    >
       <div class="search-wrapper">
-        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-        </svg>
+        <img src="assets/images/search.png" alt="Search" class="search-icon">
+        <input
+          type="text"
+          placeholder="Search"
+          class="search-input"
+          autofocus
+        >
+      </div>
+      <button 
+        class="close-search-btn"
+        (click)="closeSearch()"
+        type="button"
+        aria-label="Close search"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="search-container-desktop">
+      <div class="search-wrapper">
+        <img src="assets/images/search.png" alt="Search" class="search-icon">
         <input
           type="text"
           placeholder="Search"
@@ -14,50 +56,18 @@
       </div>
     </div>
 
-    <!-- Right Actions -->
     <div class="header-actions">
-      <!-- Notification Icon -->
-      <button class="notification-button">
-      <img src="assets/images/notifications.png" alt="Notifications" class="header-img">
-        <span class="notification-badge"></span>
+      <button class="notification-button" type="button" aria-label="Notifications">
+        <img src="assets/images/notifications.png" alt="Notifications" class="header-img">
       </button>
 
-      <!-- User Profile -->
-      <div class="user-profile">
+      <button class="user-profile" type="button" aria-label="User profile menu">
+        <img src="assets/images/current-user.png" alt="User" class="profile-avatar">
         <div class="user-info">
           <p class="user-name">Evan Yates</p>
-          <p class="user-role">Admin</p>
+          <mat-icon class="dropdown-icon">expand_more</mat-icon>
         </div>
-      <img src="assets/images/current-user.png" alt="User" class="profile-avatar">
-        <svg class="user-dropdown" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
-      </div>
-      <!-- User Profile Dropdown -->
-    <!-- <div class="user-profile" (click)="onProfileClick()" [matMenuTriggerFor]="profileMenu">
-      <img src="assets/images/current-user.png" alt="User" class="profile-avatar">
-      <div class="user-info">
-        <span class="user-name">{{ currentUser.name }}</span>
-        <mat-icon class="dropdown-icon">expand_more</mat-icon>
-      </div>
-    </div> -->
-
-    <!-- User Profile Menu -->
-    <!-- <mat-menu #profileMenu="matMenu">
-      <button mat-menu-item>
-        <mat-icon>account_circle</mat-icon>
-        <span>My Profile</span>
       </button>
-      <button mat-menu-item>
-        <mat-icon>settings</mat-icon>
-        <span>Settings</span>
-      </button>
-      <mat-divider></mat-divider>
-      <button mat-menu-item (click)="onLogout()">
-        <mat-icon>logout</mat-icon>
-        <span>Logout</span>
-      </button>
-    </mat-menu> -->
     </div>
   </div>
 </header>

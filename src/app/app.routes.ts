@@ -11,4 +11,6 @@ export const routes: Routes = [
   { path: 'vacations', component: PlaceholderComponent, data: { title: 'Vacations' } },
   { path: 'messenger', component: PlaceholderComponent, data: { title: 'Messenger' } },
   { path: 'info-portal', component: PlaceholderComponent, data: { title: 'Info Portal' } },
+  { path: 'support', component: PlaceholderComponent, data: { title: 'Support' } },
+  { path: 'logout', component: PlaceholderComponent, data: { title: 'Logout' } },
 ];

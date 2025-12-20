@@ -1,16 +1,21 @@
-/* Sidebar Container */
 .sidebar {
   width: 256px;
-  background-color: #f0f7fd;
+  background-color: #ffffff;
   color: #374151;
   height: 100vh;
   position: fixed;
   left: 0;
   top: 0;
-  display: flex;
+  display: none;
   flex-direction: column;
   overflow-y: auto;
-  /* border-right: 1px solid #e5e7eb; */
+  margin: 25px 0 25px 25px;
+  border-radius: 20px;
+  z-index: 40;
+  transition: transform 0.3s ease;
+}
+
+.support-mobile {
   display: none;
 }
 
@@ -20,10 +25,86 @@
   }
 }
 
-/* Logo Section */
+@media (max-width: 767px) {
+  .sidebar {
+    transform: translateX(-100%);
+    margin: 0;
+    border-radius: 0;
+    height: 100vh;
+  }
+
+  .sidebar.sidebar-open {
+    display: flex;
+    transform: translateX(0);
+    z-index: 9999;
+  }
+
+  .sidebar-nav {
+    padding-top: 60px;
+  }
+
+  .nav-link span {
+    font-size: 14px;
+  }
+
+  .support-image {
+    display: none;
+  }
+
+  .support-mobile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .support-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .support-mobile span {
+    font-size: 14px;
+  }
+  .mobile-menu-overlay {
+    z-index: 9999;
+  }
+}
+
+
+.close-menu-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  transition: all 0.2s ease;
+  z-index: 50;
+}
+
+.close-menu-btn:hover {
+  color: #3f8cff;
+  background-color: rgba(63, 140, 255, 0.1);
+  border-radius: 8px;
+}
+
+.close-menu-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+}
+
 .sidebar-logo {
   padding: 24px;
-  border-bottom: 1px solid #e5e7eb;
 }
 
 .logo-container {
@@ -40,6 +121,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo-text {
@@ -54,13 +142,13 @@
   color: #111827;
 }
 
-/* Navigation */
 .sidebar-nav {
   flex: 1;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-y: auto;
 }
 
 .nav-link {
@@ -73,15 +161,27 @@
   color: inherit;
   text-decoration: none;
   cursor: pointer;
+  border: none;
+  background: none;
 }
 
 .nav-link:hover {
-  background-color: #3b82f6;
-  color: white;
+  background-color: rgba(63, 140, 255, 0.12);
+  color: #3f8cff;
 }
 
 .nav-link.bg-blue-50 {
-  background-color: #eff6ff;
+  background-color: rgba(63, 140, 255, 0.12);
+  color: #3f8cff;
+}
+
+.nav-link.bg-blue-50:hover {
+  background-color: rgba(63, 140, 255, 0.12);
+  color: #3f8cff;
+}
+
+.nav-img {
+  flex-shrink: 0;
 }
 
 .nav-icon {
@@ -91,84 +191,10 @@
   flex-shrink: 0;
 }
 
-/* Support Section */
-.sidebar-support {
-  padding: 16px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.support-button {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 8px;
-  border: none;
-  background: none;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.support-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.support-button:active {
-  transform: scale(0.95);
-}
-
-.support-image {
-  width: 160px;
-  height: 160px;
-  object-fit: contain;
-  transition: all 0.2s ease;
-}
-
-.support-button:hover .support-image {
-  filter: brightness(1.1);
-}
-
-/* Logout Section */
-.sidebar-logout {
-  padding: 16px;
-}
-
-.logout-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  color: #374151;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.logout-link:hover {
-  background-color: #f3f4f6;
-}
-
-.logout-icon {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  flex-shrink: 0;
-}
-
-/* Mobile Menu Button */
 .mobile-menu-button {
-  position: fixed;
-  top: 16px;
-  left: 16px;
+  position: absolute;
+  top: 40px;
+  left: 25px;
   z-index: 50;
   display: flex;
 }
@@ -180,10 +206,9 @@
 }
 
 .mobile-menu-btn {
-  width: 40px;
-  height: 40px;
-  color: white;
-  border-radius: 8px;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -191,14 +216,33 @@
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
+  padding: 0;
 }
 
 .mobile-menu-btn:hover {
   opacity: 0.9;
+  transform: scale(1.05);
 }
 
-.mobile-menu-icon {
-  width: 24px;
-  height: 24px;
-  stroke: currentColor;
+.mobile-menu-btn.menu-open {
+  background-color: #2e68d9;
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

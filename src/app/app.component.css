@@ -1,11 +1,9 @@
-/* App Container */
 .app-container {
   display: flex;
   height: 100vh;
   background-color: #f0f7fd;
 }
 
-/* Main Content Area */
 .app-main {
   flex: 1;
   display: flex;
@@ -14,11 +12,10 @@
 
 @media (min-width: 768px) {
   .app-main {
-    margin-left: 256px;
+    margin-left: 280px;
   }
 }
 
-/* Page Content */
 .app-content {
   flex: 1;
   overflow-y: auto;

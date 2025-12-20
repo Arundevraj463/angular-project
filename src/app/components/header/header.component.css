@@ -1,7 +1,4 @@
-/* Header Container */
 .header {
-  background-color: #f0f7fd;
-  /* border-bottom: 1px solid #e5e7eb; */
   padding: 16px;
   position: sticky;
   top: 0;
@@ -11,10 +8,10 @@
 @media (min-width: 768px) {
   .header {
     padding: 24px 32px;
+    background-color: #f1f7fe;
   }
 }
 
-/* Header Content */
 .header-content {
   display: flex;
   align-items: center;
@@ -22,19 +19,168 @@
   gap: 16px;
 }
 
-/* Search Container */
-.search-container {
+.mobile-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   flex: 1;
-  max-width: 384px;
+}
+
+.logo-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.logo-button:hover {
+  transform: scale(1.05);
+}
+
+.logo-button:active {
+  transform: scale(0.95);
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #3f8cff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.search-icon-button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.search-icon-button:hover {
+  background-color: rgba(63, 140, 255, 0.1);
+  border-radius: 8px;
+}
+
+.search-icon-img {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 768px) {
+  .mobile-header-left {
+    display: none;
+  }
+
+  .search-icon-button {
+    display: none;
+  }
+}
+
+.mobile-search-expanded {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 50;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.mobile-search-expanded .search-wrapper {
+  flex: 1;
+}
+
+.close-search-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+
+.close-search-btn:hover {
+  color: #111827;
+}
+
+.close-search-btn mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Hide expanded search on desktop */
+@media (min-width: 768px) {
+  .mobile-search-expanded {
+    display: none;
+  }
+}
+
+.search-container-desktop {
+  display: none;
+  flex: 1;
+  max-width: 600px;
+}
+
+@media (min-width: 768px) {
+  .search-container-desktop {
+    display: block;
+  }
 }
 
 .search-wrapper {
+  width: 100%;
   position: relative;
+}
+
+@media (min-width: 768px) {
+  .search-wrapper {
+    width: 480px;
+  }
 }
 
 .search-icon {
   position: absolute;
-  left: 12px;
+  left: 18px;
   top: 50%;
   transform: translateY(-50%);
   width: 20px;
@@ -46,43 +192,52 @@
 
 .search-input {
   width: 100%;
-  padding-left: 40px;
+  padding-left: 50px;
   padding-right: 16px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border-radius: 18px;
   font-size: 14px;
   transition: all 0.2s ease;
+  background-color: #f8f9fa;
+}
+
+@media (min-width: 768px) {
+  .search-input {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    font-size: 16px;
+  }
 }
 
 .search-input:focus {
   outline: none;
-  ring: 2px #3b82f6;
   border-color: transparent;
   box-shadow: 0 0 0 2px #3b82f6;
+  background-color: white;
 }
 
 .search-input::placeholder {
   color: #9ca3af;
 }
 
-/* Header Actions */
 .header-actions {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-shrink: 0;
 }
 
-/* Notification Button */
 .notification-button {
-  padding: 8px;
-  background: none;
+  background-color: white;
   border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  border-radius: 14px;
+  padding: 8px;
   transition: all 0.2s ease;
   position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,11 +247,9 @@
   background-color: #f3f4f6;
 }
 
-.notification-icon {
+.header-img {
   width: 24px;
   height: 24px;
-  color: #4b5563;
-  stroke: currentColor;
 }
 
 .notification-badge {
@@ -109,24 +262,37 @@
   border-radius: 50%;
 }
 
-/* User Profile */
 .user-profile {
+  gap: 12px;
+  background-color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-left: 16px;
-  border-left: 1px solid #e5e7eb;
+  justify-content: center;
+}
+
+.user-profile:hover {
+  background-color: #f3f4f6;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .user-info {
   text-align: right;
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .user-info {
-    display: block;
-  }
+  gap: 5px;
+  align-items: center;
+  display: flex;
 }
 
 .user-name {
@@ -134,6 +300,7 @@
   font-weight: 600;
   color: #111827;
   margin: 0;
+  white-space: nowrap;
 }
 
 .user-role {
@@ -142,22 +309,42 @@
   margin: 0;
 }
 
-.user-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-
-.user-dropdown {
-  width: 16px;
-  height: 16px;
+.dropdown-icon {
+  width: 20px;
+  height: 20px;
   color: #9ca3af;
-  stroke: currentColor;
-  display: none;
+  font-size: 20px;
 }
 
-@media (min-width: 640px) {
-  .user-dropdown {
-    display: block;
+@media (max-width: 767px) {
+  .user-info {
+    display: none;
+  }
+
+  .header {
+    background: white;
+    border-radius: 20px;
+    border: none;
+    margin: 16px 16px 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+  }
+
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .user-profile {
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .header-content {
+    gap: 12px;
+  }
+
+  .notification-button {
+    background-color: transparent;
   }
 }

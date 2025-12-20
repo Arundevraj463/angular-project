@@ -1,22 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, Router } from '@angular/router';
+import { RouterLink, RouterLinkActive} from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MenuService } from '../../Services/menu.service';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, MatIconModule],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
 export class SidebarComponent {
-  constructor(private router: Router) {}
+  constructor(public menuService: MenuService) {}
 
-  isEmployeesActive(): boolean {
-    return this.router.url.includes('/employees');
+  get isMobileMenuOpen() {
+    return this.menuService.isMobileMenuOpen();
   }
 
-  openSupport(): void {
-    console.log('Support clicked');
+  closeMobileMenu() {
+    this.menuService.closeMobileMenu();
   }
 }
